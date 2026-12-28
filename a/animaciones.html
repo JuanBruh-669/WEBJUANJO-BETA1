@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animaciones</title>
+  <link rel="stylesheet" href="../i/base.css" />
+  <link rel="stylesheet" href="animaciones.css" />
+  <link rel="icon" type="image/png" href="../DISEÑOS/lof.png">
+</head>
+<body class="pagina-animaciones">
+  <main class="anim-layout">
+    <!-- Cuadro para regresar al menú -->
+    <aside class="anim-retorno">
+      <a class="senal-volver" href="../index.html" aria-label="Volver al inicio">
+        <span class="senal-esquema" aria-hidden="true"></span>
+      </a>
+    </aside>
+
+    <!-- Reproductor principal + ficha inferior -->
+    <section class="anim-principal" aria-label="Reproductor de animación">
+      <div class="anim-stage">
+        <video
+          id="videoPrincipal"
+          class="anim-video"
+          controls
+          loop
+          autoplay
+          muted
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+
+      <footer class="anim-meta">
+        <p id="videoTitulo" class="anim-titulo">TITULO | DIMENSIONES</p>
+        <p id="videoDesc" class="anim-desc">DESCRIPCION O DETALLES DEL VIDEO</p>
+      </footer>
+    </section>
+
+    <!-- Columna derecha tipo playlist + flecha inferior -->
+    <aside class="anim-playlist-wrap" aria-label="Más animaciones">
+      <div id="playlistLista" class="anim-playlist" role="list"></div>
+
+      <button
+        id="btnBajarPlaylist"
+        class="anim-flecha-bajar"
+        type="button"
+        aria-label="Ver más miniaturas"
+        title="Bajar playlist"
+      >
+        <span class="triangulo-abajo" aria-hidden="true"></span>
+      </button>
+    </aside>
+  </main>
+
+  <script src="animaciones.js" defer></script>
+</body>
+</html>

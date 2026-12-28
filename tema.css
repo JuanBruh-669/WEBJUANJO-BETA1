@@ -1,0 +1,270 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("DISEÑOS/f.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.UbiLogo {
+    min-height: 100vh;          /* Ocupa todo el alto visible de la pantalla */
+    display: flex;
+    justify-content: center;     /* Centra horizontalmente */
+    align-items: center;        /* Centra verticalmente */
+    padding-top: clamp(40px, 8vh, 110px); /* Empuja el logo un poco hacia abajo */
+    padding-right: clamp(70px, 12vw, 220px); /* Mueve el logo un poco a la izquierda */
+    box-sizing: border-box;
+
+}
+
+.logo {
+    max-width: 750px;           /* Tamaño máximo en pantallas grandes */
+    width: 80%;                 /* Se adapta en pantallas pequeñas */
+    height: auto;               /* Mantiene la proporción sin aplastarse */
+    user-select: none;
+    touch-action: none;      /* Permite arrastrarlo también en pantallas táctiles */
+    position: relative;
+    z-index: 10;
+}
+
+
+@font-face {
+    font-family: "ToyTrial Regular";
+    src: url("./DISEÑOS/toytrial-regular.woff2") format("woff2"),
+         url("./DISEÑOS/toytrial-regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic */
+}
+
+.mierdisima {
+    position: fixed;
+    left: clamp(3%, 16%, 18%);
+    bottom: clamp(3%, 14%, 16%);
+    top: auto;
+    transform: none;
+    z-index: 20;
+
+    width: clamp(160px, 20vw, 226px);  
+    aspect-ratio: 4 / 3;
+    height:auto;
+    min-height: 0;
+    max-height: none;
+
+    padding: 12px 14px 12px 54px;  
+    background-image: url("./DISEÑOS/c.svg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.cagadon {
+    position: absolute;
+    left: 11%;
+    top: 9%;
+    bottom: -14%; /* Sobresale un poco abajo como en tu referencia */
+    width: 10%;
+    background-color: #6348d8;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.cacarcoiris {
+    position: relative;
+    z-index: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: auto;
+    text-align: left;
+
+}
+
+.cacarcoiris li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.7vw, 10px);
+    line-height: 1;
+}
+
+.cacarcoiris li::before {
+    content: "";
+    width: clamp(6px, 0.6vw, 9px);
+    height: clamp(6px, 0.6vw, 9px);
+    flex-shrink: 0;
+    background-color: var(--color-item);
+    position: relative;
+    z-index: 3;
+}
+
+.cacarcoiris a {
+    position: relative;
+    z-index: 3;
+    font-family: "ToyTrial Regular", sans-serif;
+    font-size: clamp(0.85rem, 1.45vw, 1.65rem);
+    line-height: 1;
+    color: #cac9c1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.cacarcoiris a::after {
+    content: "";
+    display: inline-block;
+    width: clamp(6px, 0.6vw, 9px);
+    height: clamp(6px, 0.6vw, 9px);
+    margin-left: clamp(8px, 0.8vw, 14px);
+    border-radius: 50%;
+    background-color: var(--color-item);
+    opacity: 0;
+    transform: scale(0.5);
+    vertical-align: middle;
+}
+
+.cacarcoiris li:hover a::after,
+.cacarcoiris li:focus-within a::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cacarcoiris a:hover {
+    transform: translateX(4px);
+    opacity: 0.92;
+}
+
+@media (max-width: 600px) {
+    .mierdisima {
+        left: clamp(2.5%, 3vw, 3.5%);
+        bottom: clamp(2.5%, 3vh, 4%);
+        width: clamp(165px, 68vw, 290px);
+        max-height: none;
+        padding: clamp(8px, 2.4vw, 14px) clamp(10px, 3vw, 16px) clamp(8px, 2.4vw, 14px) clamp(34px, 14vw, 60px);
+    }
+
+    .cagadon {
+        left: 11%;
+        top: 9.5%;
+        bottom: -12%;
+        width: clamp(14px, 4.2vw, 26px);
+    }
+
+    .cacarcoiris {
+        gap: 1px;
+    }
+
+    .cacarcoiris li {
+        gap: clamp(6.px, 2vw, 9px);
+    }
+
+    .cacarcoiris li::before,
+    .cacarcoiris a::after {
+        width: clamp(6px, 2vw, 9px);
+        height: clamp(6px, 2vw, 9px);
+    }
+
+    .cacarcoiris a {
+        font-size: clamp(0.9rem, 4.6vw, 1.55rem);
+        line-height: 1.04;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+}
+
+@media (max-height: 420px) {
+    .mierdisima {
+        left: 2.5%;
+        bottom: 2.5%;
+        width: auto;
+        height: clamp(110px, 74vh, 175px);
+        max-height: none;
+        aspect-ratio: 4 / 3;
+        padding: clamp(6px, 3vh, 11px) clamp(8px, 3.5vh, 14px) clamp(6px, 3vh, 11px) clamp(28px, 14vh, 48px);
+    }
+
+    .cagadon {
+        left: 10.5%;
+        top: 9%;
+        bottom: -10%;
+        width: clamp(12px, 6vh, 20px);
+    }
+
+    .cacarcoiris li {
+        gap: clamp(5px, 2.2vh, 8px);
+    }
+
+    .cacarcoiris li::before,
+    .cacarcoiris a::after {
+        width: clamp(6px, 2.2vh, 8px);
+        height: clamp(6px, 2.2vh, 8px);
+    }
+
+    .cacarcoiris a {
+        font-size: clamp(0.78rem, 4.6vh, 1.15rem);
+        line-height: 1.02;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+}
+
+.mierdisima.draggable-item,
+.cagadon.draggable-item,
+.cacarcoiris.draggable-item {
+    touch-action: none;
+    user-select: none;
+}
+
+.mierdisima.is-dragging,
+.cagadon.is-dragging,
+
+
+/* Evita que el enlace robe el gesto de arrastre al iniciar */
+.cacarcoiris a {
+    -webkit-user-drag: none;
+}
+
+/* HOY */
+/* Cursor base (IDLE / default): p2.png */
+html,
+body,
+a,
+button,
+.cacarcoiris a {
+    cursor: url("./DISEÑOS/p2.png") 2 2, auto;
+}
+
+/* Opción de arrastrar (hover sobre elementos arrastrables): p.png */
+.logo,
+.draggable-item,
+.logo.draggable-item,
+.mierdisima.draggable-item,
+.cagadon.draggable-item,
+.cacarcoiris.draggable-item {
+    cursor: url("./DISEÑOS/p.png") 2 2, grab;
+}
+
+/* Arrastrando activamente: p.png */
+body.is-dragging-any,
+body.is-dragging-any *,
+.is-dragging,
+.is-dragging *,
+.logo:active,
+.draggable-item:active {
+    cursor: url("./DISEÑOS/p.png") 2 2, grabbing !important;
+}

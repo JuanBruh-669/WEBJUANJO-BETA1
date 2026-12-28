@@ -1,0 +1,425 @@
+.pagina-diseno {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: #0b0b0b;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.78)),
+    url("../DISEÑOS/f.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #cac9c1;
+}
+
+.diseno-layout {
+  display: grid;
+  grid-template-columns: clamp(110px, 19vw, 270px) minmax(0, 1fr) clamp(110px, 20vw, 280px);
+  width: 100%;
+  height: 100dvh;
+  box-sizing: border-box;
+}
+
+/* ==================== COLUMNA IZQUIERDA ==================== */
+.diseno-izq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+
+.senal-volver {
+  position: absolute;
+  top: 22px;
+  left: clamp(16px, 2.2vw, 32px);
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+
+.senal-esquema {
+  display: block;
+  width: clamp(24px, 2.2vw, 36px);
+  height: clamp(64px, 9.5vh, 100px);
+  background: #cac9c1;
+  opacity: 0.94;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.senal-volver:hover .senal-esquema {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.pdf-paginacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-left: clamp(10px, 2vw, 28px);
+}
+
+.pdf-triangulo-btn {
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.pdf-triangulo-btn:hover:not(:disabled) {
+  transform: scale(1.15);
+}
+
+.pdf-triangulo-btn:disabled {
+  opacity: 0.28;
+}
+
+.triangulo-arriba {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 13px solid #cac9c1;
+}
+
+.triangulo-abajo {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 13px solid #cac9c1;
+}
+
+.pdf-num-pagina {
+
+  font-family: "ToyTrial Regular";
+  src: url("../DISEÑOS/toytrial-regular.woff2") format("woff2"),
+       url("../DISEÑOS/toytrial-regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #cac9c1;
+  user-select: none;
+}
+
+/* ==================== COLUMNA CENTRO (PDF INTEGRADO) ==================== */
+.diseno-centro {
+  height: 100dvh;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.pdf-stream {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  background: transparent;
+}
+
+.pdf-stream::-webkit-scrollbar {
+  display: none;
+}
+
+.pdf-paginas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 26px);
+  padding: clamp(10px, 2vh, 24px) 0;
+}
+
+.pdf-hoja {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  scroll-margin-top: clamp(36px, 7vh, 76px);
+}
+
+/* ==================== COLUMNA DERECHA ==================== */
+.diseno-der {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  height: 100dvh;
+  min-width: 0;
+}
+
+.pdf-controles-der {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.pdf-thumb-preview {
+  position: fixed;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #141414;
+  border: 1px solid #3a3a3a;
+  color: #e6e5df;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.pdf-thumb-preview.visible {
+  display: flex;
+}
+
+#pdf-thumb-canvas {
+  width: 64px;
+  height: auto;
+  display: block;
+  background: #cac9c1;
+}
+
+.pdf-thumb-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pdf-slidebar {
+  position: relative;
+  width: 34px;
+  height: clamp(220px, 46vh, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.pdf-slidebar-linea {
+  width: 3px;
+  height: 100%;
+  background: #cac9c1;
+  border-radius: 2px;
+}
+
+.pdf-slidebar-punto {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cac9c1;
+  transform: translate(-185%, -50%);
+  transition: top 0.14s ease;
+}
+
+.pdf-slidebar.arrastrando .pdf-slidebar-punto {
+  transition: none;
+}
+
+.pdf-btn-fullscreen {
+  position: absolute;
+bottom: clamp(68px, 13vh, 118px);
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: #cac9c1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.pdf-btn-fullscreen:hover {
+  background: #ffffff;
+}
+
+.icono-fullscreen {
+  width: 9px;
+  height: 9px;
+  background: #111111;
+  display: block;
+}
+
+/* Preview del siguiente PDF en el borde derecho */
+.pdf-otro-wrap {
+  display: flex;
+  align-items: center;
+  height: 100dvh;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.pdf-otro-trigger {
+  width: 24px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.pdf-otro-trigger:hover {
+  transform: translateX(3px);
+}
+
+.triangulo-derecha {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid #cac9c1;
+}
+
+.pdf-next-preview {
+  position: relative;
+  width: clamp(54px, 6vw, 88px);
+  height: 82dvh;
+  padding: 0;
+  border: 0;
+  background: #141414;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pdf-next-preview:hover {
+  transform: translateX(-4px);
+  opacity: 0.96;
+}
+
+.pdf-next-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+  pointer-events: none;
+}
+
+/* Cursores globales */
+.pagina-diseno,
+.pagina-diseno .pdf-stream {
+  cursor: url("../DISEÑOS/p2.png") 2 2, auto;
+}
+
+.pagina-diseno a,
+.pagina-diseno a *,
+.pagina-diseno button,
+.pagina-diseno button *,
+.pagina-diseno .pdf-slidebar {
+  cursor: url("../DISEÑOS/p.png") 2 2, pointer;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .pagina-diseno {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .diseno-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 12px 14px 24px;
+    gap: 14px;
+  }
+
+  .diseno-izq {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0;
+    height: auto;
+  }
+
+  .senal-volver {
+    position: static;
+  }
+
+  .senal-esquema {
+    width: 58px;
+    height: 18px;
+  }
+
+  .pdf-paginacion {
+    flex-direction: row;
+    margin-left: 0;
+  }
+
+  .triangulo-arriba,
+  .triangulo-abajo {
+    transform: rotate(-90deg);
+  }
+
+  .diseno-centro {
+    height: clamp(380px, 68dvh, 660px);
+  }
+
+  .diseno-der {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 12px;
+  }
+
+  .pdf-controles-der {
+    height: auto;
+    justify-content: space-between;
+  }
+
+  .pdf-slidebar {
+    width: calc(100% - 44px);
+    height: 28px;
+  }
+
+  .pdf-slidebar-linea {
+    width: 100%;
+    height: 3px;
+  }
+
+  .pdf-slidebar-punto {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .pdf-btn-fullscreen {
+    position: static;
+  }
+
+  .pdf-otro-wrap {
+    height: auto;
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .pdf-next-preview {
+    width: 100%;
+    height: 96px;
+  }
+}

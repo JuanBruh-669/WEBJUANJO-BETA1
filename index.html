@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerro web</title>
+    <link rel="stylesheet" href="tema.css">
+    <link rel="icon" type="image/png" href="DISEÑOS/lof.png">
+
+</head>
+<body>
+
+    <nav class="mierdisima" aria-label="Secciones principales">
+        <div class="cagadon" aria-hidden="true"></div>
+
+        <ul class="cacarcoiris">
+            <li style="--color-item: #404080;">
+                <a href="./i/ilustraciones.html">ilustraciones</a>
+            </li>
+
+            <li style="--color-item: #b32424;">
+                <a href="./a/animaciones.html">animación</a>
+            </li>
+
+            <li style="--color-item: #e6b045;">
+                <a href="./d/diseño.html">diseño</a>
+|           </li>
+
+            <li style="--color-item: #476666;"> 
+                <a href="https://www.youtube.com/@Juanjo17-B">cine / videos</a>
+            </li>
+
+            <li style="--color-item: #e65c8a;">
+                <a href="propaganda.html">propaganda</a>
+            </li>
+        </ul>
+    </nav>
+
+
+    <main class="UbiLogo">
+        <img src="DISEÑOS/lo.png" alt="LogoPent" class="logo">
+    </main>
+
+    <script>
+    const logo = document.querySelector('.logo');
+
+    let arrastrando = false;
+    let inicioX = 0;
+    let inicioY = 0;
+    let posX = 250;
+    let posY = -85;
+
+    function aplicarPosicion() {
+        logo.style.transform = `translate(${posX}px, ${posY}px)`;
+    }
+
+    // Posición inicial al abrir la página
+    aplicarPosicion();
+
+    // Evita el comportamiento por defecto del navegador al arrastrar una imagen
+    logo.addEventListener('dragstart', (e) => e.preventDefault());
+
+    logo.addEventListener('pointerdown', (e) => {
+        arrastrando = true;
+        inicioX = e.clientX - posX;
+        inicioY = e.clientY - posY;
+        logo.setPointerCapture(e.pointerId);
+    });
+
+    logo.addEventListener('pointermove', (e) => {
+        if (!arrastrando) return;
+        posX = e.clientX - inicioX;
+        posY = e.clientY - inicioY;
+        logo.style.transform = `translate(${posX}px, ${posY}px)`;
+        window.actualizarLogoPorCategorias?.();
+    });
+
+    logo.addEventListener('pointerup', () => {
+        arrastrando = false;
+    });
+</script>
+<script src="./mariwana-menu.js" defer></script>
+</body>
+</html>

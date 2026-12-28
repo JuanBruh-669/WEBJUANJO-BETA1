@@ -1,0 +1,52 @@
+* {  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "ToyTrial Regular";
+  src: url("../DISEÑOS/toytrial-regular.woff2") format("woff2"),
+       url("../DISEÑOS/toytrial-regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background-image: url("../DISEÑOS/f.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: "ToyTrial Regular", sans-serif;
+}
+
+html, body {
+  cursor: url("../DISEÑOS/p2.png") 2 2, auto;
+}
+
+a, a *, button, button *, .pieza, .pieza *, .flecha-lateral, .flecha-lateral * {
+  cursor: url("../DISEÑOS/p.png") 2 2, pointer;
+}
+
+/* Puntero clickeable: p.png */
+a,
+a *,
+button,
+button *,
+[role="button"],
+[role="button"] *,
+summary,
+label[for],
+.pieza,
+.pieza *,
+.pieza img,
+.senal-volver,
+.senal-volver *,
+.flecha-lateral,
+.flecha-lateral *,
+#btnCerrar,
+#btnPrev,
+#btnNext {
+  cursor: url("../DISEÑOS/p.png") 2 2, pointer !important;
+}
